@@ -3,10 +3,16 @@ import { RouterView } from 'vue-router'
 import Layout from '@/components/layout/layout.vue'
 </script>
 
-<template>
+<template class="app">
   <Layout>
     <RouterView />
   </Layout>
 </template>
 
-<style scoped></style>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+</style>

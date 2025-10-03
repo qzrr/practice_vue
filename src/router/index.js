@@ -10,6 +10,11 @@ const router = createRouter({
       name: 'productCatalog',
       component: ProductCatalog,
     },
+    // {
+    //   path: '/basket',
+    //   name: 'basket',
+    //   component:
+    // }
   ],
 })
 
