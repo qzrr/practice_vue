@@ -1,24 +1,10 @@
 <script setup>
-import { ref, watch } from 'vue'
-const countries = [
-  { id: 0, name: 'Все', count: 21, value: 'all' },
-  { id: 1, name: 'Россия', count: 10, value: 'russia' },
-  { id: 2, name: 'Франция', count: 5, value: 'france' },
-  { id: 3, name: 'Тайланд', count: 6 , value: 'thailand'},
-]
-const props = defineProps({
-  country: {
-    type: [String, Number],
-    default: 'all',
-  },
-})
-const emit = defineEmits(['update:country'])
+import { useProductCatalogStore } from '@/stores/produtsCatalog.js'
+import country from '@/api/country.json'
+const productStore = useProductCatalogStore()
 
-const selectedCountry = ref(props.country)
+const countries = country;
 
-watch(selectedCountry, (newValue) => {
-  emit('update:country', newValue)
-})
 </script>
 
 <template>
@@ -27,7 +13,13 @@ watch(selectedCountry, (newValue) => {
       <div class="filter-sidebar-header">Страны</div>
       <div class="filter-sidebar-content" v-for="country in countries" :key="country.value">
         <label>
-          <input type="radio" name="country" :value="country.value" v-model="selectedCountry" />
+          <input
+            type="radio"
+            name="country"
+            :value="country.value"
+            v-model="productStore.selectedCountry"
+            @change="productStore.setSelectedCountry(country.value)"
+          />
           {{ country.name }} ({{ country.count }})
         </label>
       </div>

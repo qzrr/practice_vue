@@ -5,7 +5,7 @@ import CartBtn from '@/components/layout/components/header/cart-btn.vue'
 <template>
   <header class="header">
     <div class="header-content">
-      <div class="site-header-logo">Tutu</div>
+      <div @click="$router.push('/')" class="site-header-logo">Tutu</div>
       <cart-btn />
     </div>
   </header>

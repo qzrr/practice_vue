@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "name": "Все",
+    "count": 21,
+    "value": "all"
+  },
+  {
+    "id": 1,
+    "name": "Россия",
+    "count": 10,
+    "value": "russia"
+  },
+  {
+    "id": 2,
+    "name": "Франция",
+    "count": 5,
+    "value": "france"
+  },
+  {
+    "id": 3,
+    "name": "Тайланд",
+    "count": 6,
+    "value": "thailand"
+  }
+]

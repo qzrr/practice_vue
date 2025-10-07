@@ -1,13 +1,12 @@
 <script setup>
-import { ref } from 'vue'
-
-const count = ref(1)
+import {useCartStore} from '@/stores/cartStore.js';
+const cartStore = useCartStore();
 </script>
 
 <template>
   <div class="cursor-pointer">
     <a @click="$router.push('/basket')" class="btn btn-primary">
-      Корзина <span class="badge badge-light">{{ count }}</span>
+      Корзина <span class="badge badge-light">{{ cartStore.totalItems }}</span>
     </a>
   </div>
 </template>

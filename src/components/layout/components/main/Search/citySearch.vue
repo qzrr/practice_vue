@@ -1,14 +1,7 @@
 <script setup>
-const props = defineProps({
-  modelValue: {
-    type: String,
-    default: '',
-  },
-})
-const emit = defineEmits(['update:modelValue'])
-function handleInput(event) {
-  emit('update:modelValue', event.target.value)
-}
+import { useProductCatalogStore} from '@/stores/produtsCatalog.js';
+const productStore = useProductCatalogStore();
+
 </script>
 
 <template>
@@ -18,8 +11,8 @@ function handleInput(event) {
         type="text"
         class="form-control"
         placeholder="Название города"
-        :value="modelValue"
-        @input="handleInput"
+        v-model="productStore.searchQuery"
+        @input="productStore.setSearchQuery($event.target.value)"
       />
     </div>
   </div>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "country": "russia",
+    "title": "Сочи",
+    "price": 200000,
+    "img": "https://placeimg.dev/255/255/nature"
+  },
+  {
+    "id": 2,
+    "country": "france",
+    "title": "Париж",
+    "price": 300000,
+    "img": "https://placeimg.dev/255/255/nature"
+  },
+  {
+    "id": 3,
+    "country": "thailand",
+    "title": "Бангкок",
+    "price": 250000,
+    "img": "https://placeimg.dev/255/255/nature"
+  },
+  {
+    "id": 4,
+    "country": "russia",
+    "title": "Москва",
+    "price": 150000,
+    "img": "https://placeimg.dev/255/255/nature"
+  },
+  {
+    "id": 5,
+    "country": "france",
+    "title": "Лион",
+    "price": 280000,
+    "img": "https://placeimg.dev/255/255/nature"
+  },
+  {
+    "id": 6,
+    "country": "thailand",
+    "title": "Пхукет",
+    "price": 220000,
+    "img": "https://placeimg.dev/255/255/nature"
+  }
+]

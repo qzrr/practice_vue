@@ -1,84 +1,25 @@
 <script setup>
-import { computed } from 'vue'
+import { useCartStore } from '@/stores/cartStore.js'
+import { useProductCatalogStore } from '@/stores/produtsCatalog.js'
 
-const props = defineProps({
-  country: {
-    type: [String, Number],
-    default: 'all',
-  },
-  searchCity: {
-    type: String,
-    default: '',
-  },
-})
-const products = [
-  {
-    id: 1,
-    country: 'russia',
-    title: 'Сочи',
-    price: 200000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-  {
-    id: 2,
-    country: 'france',
-    title: 'Париж',
-    price: 300000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-  {
-    id: 3,
-    country: 'thailand',
-    title: 'Бангкок',
-    price: 250000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-  {
-    id: 4,
-    country: 'russia',
-    title: 'Москва',
-    price: 150000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-  {
-    id: 5,
-    country: 'france',
-    title: 'Лион',
-    price: 280000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-  {
-    id: 6,
-    country: 'thailand',
-    title: 'Пхукет',
-    price: 220000,
-    img: 'https://placeimg.dev/255/255/nature',
-  },
-]
-const filteredProducts = computed(() => {
-  let currentProducts = products
-
-  const countryToFilter = String(props.country)
-  if (countryToFilter !== 'all') {
-    currentProducts = currentProducts.filter((product) => product.country === countryToFilter)
-  }
-
-  if (props.searchCity) {
-    const query = props.searchCity.toLowerCase()
-    currentProducts = currentProducts.filter((product) =>
-      product.title.toLowerCase().includes(query),
-    )
-  }
-
-  return currentProducts
-})
+const cartStore = useCartStore()
+const productStore = useProductCatalogStore()
 </script>
 
 <template>
   <div class="products-area">
+    <p v-if="productStore.isLoading">"Загрузка товаров"</p>
+    <p v-else-if="productStore.error">{{ productStore.error }}</p>
     <div
+      v-else-if="productStore.filteredAndSearchProducts.length === 0"
+      class="no-products-message"
+    >
+      Нет товаров, соответствующих выбранным фильтрам или поиску.
+    </div>
+    <div
+      v-else
       class="card text-center card-product"
-      v-for="product in filteredProducts"
+      v-for="product in productStore.filteredAndSearchProducts"
       :key="product.id"
     >
       <div class="products-area__img">
@@ -89,7 +30,22 @@ const filteredProducts = computed(() => {
         <h4 class="card-product__title">{{ product.title }}</h4>
         <p class="card-product__price">{{ product.price }} руб</p>
         <p>
-          <button type="button" class="btn btn-primary">Заказать</button>
+          <button
+            v-if="!cartStore.isProductInCart(product.id)"
+            @click="cartStore.addProductToCart(product)"
+            type="button"
+            class="btn btn-primary"
+          >
+            Заказать
+          </button>
+          <button
+            v-else
+            @click="cartStore.removeProductFromCart(product.id)"
+            type="button"
+            class="btn btn-danger"
+          >
+            Отмена
+          </button>
         </p>
       </div>
     </div>

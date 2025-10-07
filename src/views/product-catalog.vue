@@ -1,20 +1,26 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted } from 'vue'
+import { useProductCatalogStore } from '@/stores/produtsCatalog.js'
+import ProductsArea from '@/components/layout/components/main/product-area/products-area.vue'
 import FiltersSidebar from '@/components/layout/components/main/filters-sidebar/filters-sidebar.vue'
 import CitySearch from '@/components/layout/components/main/Search/citySearch.vue'
-import ProductsArea from '@/components/layout/components/main/product-area/products-area.vue'
 
-const selectedCountry = ref('all')
-const searchCity = ref('')
+const productStore = useProductCatalogStore()
+
+onMounted(() => {
+  if (productStore.products.length === 0) {
+    productStore.loadProducts()
+  }
+})
 </script>
 
 <template>
   <div class="catalog">
     <div class="row">
-      <FiltersSidebar v-model:country="selectedCountry" />
+      <FiltersSidebar />
       <div class="col-xl-9 col-lg-8 col-md-7 p-3">
-        <CitySearch v-model="searchCity"/>
-        <ProductsArea :country="selectedCountry" :search-city="searchCity" />
+        <CitySearch />
+        <ProductsArea />
       </div>
     </div>
   </div>
