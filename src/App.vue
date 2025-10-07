@@ -1,12 +1,12 @@
 <script setup>
 import { RouterView } from 'vue-router'
-import Layout from '@/components/layout/layout.vue'
+import MainLayout from '@/components/layout/MainLayout.vue'
 </script>
 
 <template class="app">
-  <Layout>
+  <MainLayout>
     <RouterView />
-  </Layout>
+  </MainLayout>
 </template>
 
 <style>

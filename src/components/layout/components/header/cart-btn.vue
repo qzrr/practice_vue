@@ -5,7 +5,7 @@ const cartStore = useCartStore();
 
 <template>
   <div class="cursor-pointer">
-    <a @click="$router.push('/basket')" class="btn btn-primary">
+    <a @click="$router.push('/cartComp')" class="btn btn-primary">
       Корзина <span class="badge badge-light">{{ cartStore.totalItems }}</span>
     </a>
   </div>

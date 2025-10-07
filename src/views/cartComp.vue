@@ -1,6 +1,6 @@
 <script setup>
-import BasketSidebar from '@/components/layout/components/basket/basket-sidebar.vue'
-import cartArea from '@/components/layout/components/basket/basket-area.vue'
+import CartCompSidebar from '@/components/layout/components/cartComp/cartComp-sidebar.vue'
+import CartCompArea from '@/components/layout/components/cartComp/cartComp-area.vue'
 import { useCartStore } from '@/stores/cartStore.js'
 const cartStore = useCartStore()
 </script>
@@ -10,8 +10,8 @@ const cartStore = useCartStore()
     <h2>Корзина</h2>
     <div v-if="cartStore.products.length === 0" class="empty-cart-message">Ваша корзина пуста.</div>
     <div v-else class="cart-main">
-      <cartArea class="cart-area" />
-      <basketSidebar />
+      <CartCompArea class="cart-area" />
+      <CartCompSidebar />
     </div>
   </div>
 </template>

@@ -1,9 +1,9 @@
 <script setup>
-import LayoutHeader from '@/components/layout/components/header/layout-header.vue'
+import layoutHeader from '@/components/layout/components/header/layout-header.vue'
 </script>
 
 <template>
-  <LayoutHeader />
+  <layoutHeader />
   <div class="content">
     <slot></slot>
   </div>
