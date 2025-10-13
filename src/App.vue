@@ -9,10 +9,4 @@ import MainLayout from '@/components/layout/MainLayout.vue'
   </MainLayout>
 </template>
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-</style>
+<style></style>

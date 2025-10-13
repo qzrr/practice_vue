@@ -20,6 +20,7 @@ export const useCartStore = defineStore('cart', {
   },
   actions: {
     addProductToCart(product) {
+      if (!product || !product.id) return
       const existingProduct = this.products.find((prod) => prod.id === product.id)
       if (existingProduct) {
         existingProduct.quantity += 1

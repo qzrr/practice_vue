@@ -8,7 +8,7 @@ import CitySearch from '@/components/layout/components/main/Search/citySearch.vu
 const productStore = useProductCatalogStore()
 
 onMounted(() => {
-  if (productStore.products.length === 0) {
+  if (productStore.products.length === 0 && !productStore.isLoading) {
     productStore.loadProducts()
   }
 })

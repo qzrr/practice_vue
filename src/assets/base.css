@@ -11,6 +11,11 @@
   margin: 0;
   font-weight: normal;
 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   line-height: 1.6;

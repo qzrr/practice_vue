@@ -1,6 +1,6 @@
 <script setup>
-import CartCompSidebar from '@/components/layout/components/cartComp/cartComp-sidebar.vue'
-import CartCompArea from '@/components/layout/components/cartComp/cartComp-area.vue'
+import CartCompSidebar from '@/components/layout/components/cartComp/cartCompSidebar.vue'
+import CartCompArea from '@/components/layout/components/cartComp/cartCompArea.vue'
 import { useCartStore } from '@/stores/cartStore.js'
 const cartStore = useCartStore()
 </script>
